@@ -1,0 +1,77 @@
+abstract class Animal {
+  String get nombre;
+}
+
+abstract class Mammal extends Animal {}
+abstract class Bird extends Animal {}
+abstract class Fish extends Animal {}
+
+mixin Walker on Animal {
+  void walk() {
+    print('$nombre is walking');
+  }
+}
+
+mixin Swimmer on Animal {
+  void swim() {
+    print('$nombre is swimming');
+  }
+}
+
+mixin Flyer on Animal {
+  void fly() {
+    print('$nombre is flying');
+  }
+}
+
+class Dolphin extends Mammal with Swimmer {
+  @override
+  String get nombre => "Dolphin";
+}
+
+class Bat extends Mammal with Walker, Flyer {
+  @override
+  String get nombre => "Bat";
+}
+
+class Cat extends Mammal with Walker {
+  @override
+  String get nombre => "Cat";
+}
+
+class Dove extends Bird with Walker, Flyer {
+  @override
+  String get nombre => "Dove";
+}
+
+class Duck extends Bird with Walker, Swimmer, Flyer {
+  @override
+  String get nombre => "Duck";
+}
+
+class Shark extends Fish with Swimmer {
+  @override
+  String get nombre => "Shark";
+}
+
+class FlyingFish extends Fish with Swimmer, Flyer {
+  @override
+  String get nombre => "Flying Fish";
+}
+
+void main() {
+  Cat cat = Cat();
+  cat.walk();
+
+  Dove dove = Dove();
+  dove.walk();
+  dove.fly();
+
+  Dolphin dolphin = Dolphin();
+  dolphin.swim();
+
+  Duck duck = Duck();
+  duck.walk();
+  duck.swim();
+  duck.fly();
+}
