@@ -1,0 +1,46 @@
+import 'dart:convert';
+
+class Persona {
+  String nombre;
+  int edad;
+  String ciudad;
+
+  Persona(this.nombre, this.edad, this.ciudad);
+
+  Persona.desdeJson(Map<String, dynamic> json)
+      : nombre = json['nombre'],
+        edad = json['edad'],
+        ciudad = json['ciudad'];
+
+  void mostrarInfo() {
+    print('Nombre: $nombre, Edad: $edad, Ciudad: $ciudad');
+  }
+}
+
+void saludo() {
+  print('Hola, bienvenido al programa');
+}
+
+int sumar(int a, int b) {
+  return a + b;
+}
+
+void main() {
+  Persona p1 = Persona("Carlos", 25, "Cartagena");
+  p1.mostrarInfo();
+
+  String jsonString = '{"nombre":"Ana","edad":30,"ciudad":"Bogotá"}';
+  Map<String, dynamic> datos = jsonDecode(jsonString);
+
+  Persona p2 = Persona.desdeJson(datos);
+  p2.mostrarInfo();
+
+  saludo();
+  print('La suma es: ${sumar(5, 7)}');
+
+  var mensaje = () => print('Esta es una función flecha sin parámetros');
+  mensaje();
+
+  var multiplicar = (int a, int b) => a * b;
+  print('Multiplicación: ${multiplicar(4, 3)}');
+}
